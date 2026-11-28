@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Solicitacao</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <?php
+        session_start();
+        if (!isset($_SESSION['Logado']) || $_SESSION['Logado'] != true || $_SESSION['Nivel'] != 'Empresa') {
+            header('Location: index.php');
+            exit;
+        }
+    ?>
+
+    <header class="Cabecalho">
+        <h1><a href="index.php">SRT</a></h1>
+    </header>
+
+    <nav class="Pagina">
+        <form class="Registro" id="formRegistro" action="PHP/registroSolicitacao.php" method="POST">
+
+            <p>Coleta</p>
+            <input type="date" name="data" placeholder="Data da Coleta" required>
+            <input type="text" name="material" placeholder="Material" required>
+            <input type="number" name="peso" placeholder="Peso" required>
+
+            <p>Endereço de Coleta</p>
+            <input type="text" name="cepColeta" id="cepColeta" placeholder="CEP" maxlength="8" minlength="8" required>
+            <input type="text" name="logradouroColeta" id="logradouroColeta" placeholder="Logradouro" required readonly>
+            <input type="text" name="bairroColeta" id="bairroColeta" placeholder="Bairro" required readonly>
+            <input type="text" name="cidadeColeta" id="cidadeColeta" placeholder="Cidade" required readonly>
+            <input type="text" name="estadoColeta" id="estadoColeta" placeholder="Estado" maxlength="2" minlength="2" required readonly>
+            <input type="text" name="numeroColeta" placeholder="Número" required>
+            <input type="text" name="complementoColeta" placeholder="Complemento">
+
+            <p>Endereço de Entrega</p>
+            <input type="text" name="cepEntrega" id="cepEntrega" placeholder="CEP" maxlength="8" minlength="8" required>
+            <input type="text" name="logradouroEntrega" id="logradouroEntrega" placeholder="Logradouro" required readonly>
+            <input type="text" name="bairroEntrega" id="bairroEntrega" placeholder="Bairro" required readonly>
+            <input type="text" name="cidadeEntrega" id="cidadeEntrega" placeholder="Cidade" required readonly>
+            <input type="text" name="estadoEntrega" id="estadoEntrega" placeholder="Estado" maxlength="2" minlength="2" required readonly>
+            <input type="text" name="numeroEntrega" placeholder="Número" required>
+            <input type="text" name="complementoEntrega" placeholder="Complemento">
+
+            <p>Informações Adicionais</p>
+            <input type="tel" name="telefone" placeholder="Telefone" maxlength="11" required>
+            <input type="number" name="valor" placeholder="Valor" required>
+
+            <button type="submit">Registrar</button>
+        </form>
+    </nav>
+
+    <span id="mensagem"></span>
+    <script src="JS/registroSolicitacao.js"></script>
+
+    <a href="areaEmpresa.php"><button type="button">Voltar</button></a>
+</body>
+</html>

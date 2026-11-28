@@ -1,0 +1,75 @@
+body {
+    background-color: white;  
+}
+
+.Pagina {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.Solicitacoes {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: fit-content;
+}
+
+.CardSolicitacao {
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    padding: 15px 15px;
+    max-width: fit-content;
+}
+
+.Cabecalho {
+    background-color: #1E90FF;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    padding: 10px 20px;
+}
+
+.Cabecalho h1,
+.Cabecalho a {
+    color: white;
+    margin: 0;
+}
+
+.MenuLateral {
+    background-color: #1E90FF;
+    width: 200px;
+    height: 100%;
+    position: fixed;
+}
+
+.Items {
+    background-color: whitesmoke;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: 100%;
+    width: 100%;
+    padding: 20px;
+    gap: 15px;
+    margin-left: 205px;
+}
+
+.Card {
+    background-color: white;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 150px;
+    height: 150px;
+}
+
+.Card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transform: translateY(-5px);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}

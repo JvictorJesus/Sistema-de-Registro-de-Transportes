@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta veículo</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <?php
+        //Verificando se está logado e se é Motorista
+        session_start();
+        if (!isset($_SESSION['Logado']) || $_SESSION['Logado'] != true || $_SESSION['Nivel'] !== 'Motorista') {
+            header('Location: index.php');
+            exit;
+        }
+
+        //Pegando as solicitações do banco de dados
+        require_once 'PHP/conexao.php';
+
+        $sql = "SELECT * FROM solicitacao WHERE Status = 2 OR idMotorista = :idMotorista";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':idMotorista', $_SESSION['idMotorista']);
+        $stmt->execute();
+
+        $solicitacoes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    ?>
+
+    <header class="Cabecalho">
+        <h1><a href="index.php">SRT</a></h1>
+    </header>
+
+    <section class="Pagina">
+        <div class="DadosUsuario">
+            <?php
+                echo "IdMotorista: " . htmlspecialchars($_SESSION['idMotorista']) . "<br>";
+                echo "Nome: " . htmlspecialchars($_SESSION['NomeCompleto']) . "<br>";
+                echo "Nivel: " . htmlspecialchars($_SESSION['Nivel']) . "<br>";
+            ?>
+        </div>
+
+        <div>
+            <a href="PHP/logout.php"><button class="Botao">Sair da conta</button></a>
+            <a href="consultaVeiculo"><button>Veículo</button></a>
+        </div>
+
+        <div class="Solicitacoes">
+            <?php
+                if($solicitacoes) {
+                    for($i = 0; $i < count($solicitacoes); $i++){
+                        $solicitacao = $solicitacoes[$i];
+
+                        echo "<a href='visualizarSolicitacaoMotorista.php?id=" . $solicitacao['idSolicitacao'] . "'>";
+                            echo "<div class='CardSolicitacao'>";
+                                echo "ID: " . $solicitacao['idSolicitacao'] . "<br>";
+                                echo "Data: " . $solicitacao['DataColeta'] . "<br>";
+                                
+                                if($solicitacao["Status"] == 0){
+                                    echo "Status: Cancelado";
+                                } else if($solicitacao["Status"] == 1){
+                                    echo "Status: Em análise <br>";
+                                } else if($solicitacao["Status"] == 2){
+                                    echo "Status: Disponível <br>";
+                                } else {
+                                    echo "Status: Aceito";
+                                }
+                            echo "</div>";
+                        echo "</a>";
+                    }
+                }
+            ?>
+        </div>
+    </section>
+</body>
+</html>
