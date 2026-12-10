@@ -1,0 +1,341 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    background-color: white;  
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.Pagina {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;       
+    justify-content: center;
+    width: 100%;
+    padding: 20px 200px;
+    gap: 20px;
+}
+
+.Pagina p, h1, h2, h3, h4 {
+    margin: 0px;
+}
+
+.Botao {
+    width: 100%;
+    height: 42px;
+    background-color: #1E90FF;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 30px;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.Botao:hover {
+    background-color: #187bcd;
+}
+
+.Card {
+    width: 100px;
+    height: 100px;
+    background-color: #1E90FF;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.Card:hover {
+    background-color: #187bcd;
+}
+
+.Solicitacoes {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+    height: 100%;
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 5px;
+    gap: 5px;
+}
+
+.CardSolicitacao {
+    border-radius: 5px;
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 15px 15px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.CardSolicitacao:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.Solicitacoes a {
+    color: #1E90FF;
+    text-decoration: none;
+    max-width: fit-content;
+    max-height: fit-content;
+}
+
+.Usuarios {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    width: 320px;
+    height: 100%;
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 5px;
+    gap: 5px;
+}
+
+.CardUsuario {
+    border-radius: 5px;
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 15px 15px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.CardUsuario:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.Usuarios a {
+    color: #1E90FF;
+    text-decoration: none;
+    width: 100%;
+    max-height: fit-content;
+}
+
+.Cabecalho {
+    background-color: #1E90FF;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    padding: 10px 20px;
+}
+
+.Cabecalho h1,
+.Cabecalho a {
+    color: white;
+    margin: 0;
+}
+
+.Cabecalho img {
+    width: 35px;
+    height: 35px;
+    margin: 0;
+    transition: color 0.2s ease, transform 0.1s ease;
+}
+
+.Cabecalho img:hover {
+    color: gray;
+}
+
+.DadosUsuario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.DadosPessoais {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 210px;
+    gap: 5px;
+}
+
+.Filtros {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+.Filtros button {
+    width: fit-content;
+    height: 30px;
+    background-color: whitesmoke;
+    border: none;
+    border-radius: 10px;
+    padding: 5px 10px;
+    color: black;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.Filtros button:hover {
+    background-color: #999;
+}
+
+.Filtros button.active {
+    background-color: #999;
+    cursor: default;
+}
+
+
+
+/* ========== FORMULÁRIOS ========== */
+.Login, .Registro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 320px;
+    gap: 12px;
+}
+
+/* Inputs padronizados */
+.Login input,
+.Registro input {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.Login input:focus,
+.Registro input:focus {
+    border-color: #1E90FF;
+}
+
+/* Botão padronizado */
+.Login button,
+.Registro button {
+    width: 100%;
+    height: 42px;
+    background-color: #1E90FF;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 30px;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.Login button:hover,
+.Registro button:hover {
+    background-color: #187bcd;
+}
+
+
+/* ========== CAMPO DE PESQUISA ========== */
+.Pesquisa {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 5px;
+}
+
+.Pesquisa input {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.Pesquisa input:focus {
+    border-color: #1E90FF;
+}
+
+.Pesquisa select {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.Pesquisa select:focus {
+    border-color: #1E90FF;
+}
+
+.Pesquisa button {
+    width: 100%;
+    height: 42px;
+    background-color: #1E90FF;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 30px;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.Pesquisa button:hover {
+    background-color: #187bcd;
+}
+
+/* Campos readonly (somente leitura) */
+input[readonly] {
+    background-color: #f0f0f0;
+    color: #666;
+    cursor: not-allowed;
+    border-color: #ddd;
+}
+
+.Opcoes {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    gap: 5px;
+}
+
+.Row {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+.Linha {
+    color: black;
+    width: 90%;
+}
+
+
+
+@media (max-width: 800px){
+    .Pagina {
+        padding: 20px 0px;
+    }  
+}
