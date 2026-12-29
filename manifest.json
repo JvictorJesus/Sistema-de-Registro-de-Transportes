@@ -1,0 +1,33 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Sistema de Registro de Transportes",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Sistema de Registro de Transportes",
+  "start_url": "http://srt.freepage.cc/",
+  "theme_color": "#1e90ff",
+  "icons": [
+    {
+      "src": "https://srt.freepage.cc/favicon.ico",
+      "type": "image/x-icon",
+      "isSquare": false,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 0,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ],
+  "description": "Tenha controle total dos registros e informações referentes às solicitações de transportes!",
+  "lang": "pt",
+  "categories": [
+    "security",
+    "transportation",
+    "travel",
+    "utilities"
+  ]
+}

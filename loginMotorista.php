@@ -17,20 +17,25 @@
     ?>
 
     <header class="Cabecalho">
-        <h1><a href="index.php">SRT</a></h1>
+        <a href="index.php"><img src="Imagens/seta-esquerda.png" alt="Voltar"></a>
     </header>
 
     <nav class="Pagina">
         <form class="Login" id="formLogin" action="PHP/loginMotorista.php" method="POST">
+            <h3>Login Motorista</h3>
 
             <input type="tel" name="telefone" placeholder="11111111111" maxlength="11" required>
             <input type="password" name="senha" placeholder="Senha" required minlength="8">
             
+            <span id="mensagem"></span>
             <button type="submit">Entrar</button>
         </form>
+    
+        <script src="JS/loginMotorista.js"></script>
     </nav>
 
-    <span id="mensagem"></span>
-    <script src="JS/loginMotorista.js"></script>
+	<footer class="Rodape">
+        <p>© 2026 SRT</p>
+	</footer>
 </body>
 </html>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -19,21 +20,21 @@
         require_once('PHP/conexao.php');
 
         $id = $_GET['id'] ?? null;
-        $sql = "SELECT * FROM solicitacao WHERE idSolicitacao = :id";
+        $sql = "SELECT * FROM Solicitacao WHERE idSolicitacao = :id";
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':id', $id);
         $stmt->execute();
         $solicitacao = $stmt->fetch(PDO::FETCH_ASSOC);
 
         // Endereço de Coleta
-        $sql = "SELECT * FROM endereco WHERE idEndereco = :id";
+        $sql = "SELECT * FROM Endereco WHERE idEndereco = :id";
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':id', $solicitacao['EnderecoColeta']);
         $stmt->execute();
         $enderecoColeta = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        // Endereço de Entrega (corrigido)
-        $sql = "SELECT * FROM endereco WHERE idEndereco = :id";
+        // Endereço de Entrega
+        $sql = "SELECT * FROM Endereco WHERE idEndereco = :id";
         $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':id', $solicitacao['EnderecoEntrega']);
         $stmt->execute();
@@ -41,55 +42,110 @@
     ?>
 
     <header class="Cabecalho">
-        <h1><a href="index.php">SRT</a></h1>
+        <a href="index.php"><img src="Imagens/seta-esquerda.png" alt="Voltar"></a>
+        <a href="perfil.php"><img src="Imagens/sair.png" alt="Sair"></a>
     </header>
 
     <nav class="Pagina">
+        <form class="Registro">
+            <h3>Solicitação</h3>
+            
+            <?php
+                echo '<p>Coleta</p>';
+
+                echo "<input type='date' value='" . $solicitacao['DataColeta'] . "' readonly>";
+
+                echo "<div class='Row'>";
+                    echo "<input type='text' value='" . htmlspecialchars($solicitacao['Material']) . "' readonly>";
+                    echo "<input type='text' value='" . htmlspecialchars($solicitacao['Peso']) . "' readonly>";
+                echo "</div>";
+
+                echo '<p>Endereço de Coleta</p>';
+                echo "<input type='text' value='" .
+                    htmlspecialchars(
+                        $enderecoColeta['Logradouro'] . ', ' .
+                        $enderecoColeta['Numero'] . ' - ' .
+                        $enderecoColeta['Bairro'] . ', ' .
+                        $enderecoColeta['Cidade'] . '/' .
+                        $enderecoColeta['Estado'] . ' - CEP: ' .
+                        $enderecoColeta['CEP'] .
+                        (!empty($enderecoColeta['Complemento']) ?
+                            ' - ' . $enderecoColeta['Complemento'] : '')
+                    ) .
+                    "' readonly>";
+
+                echo '<p>Endereço de Entrega</p>';
+                echo "<input type='text' value='" .
+                    htmlspecialchars(
+                        $enderecoEntrega['Logradouro'] . ', ' .
+                        $enderecoEntrega['Numero'] . ' - ' .
+                        $enderecoEntrega['Bairro'] . ', ' .
+                        $enderecoEntrega['Cidade'] . '/' .
+                        $enderecoEntrega['Estado'] . ' - CEP: ' .
+                        $enderecoEntrega['CEP'] .
+                        (!empty($enderecoEntrega['Complemento']) ?
+                            ' - ' . $enderecoEntrega['Complemento'] : '')
+                    ) .
+                    "' readonly>";
+
+                echo '<p>Informações Adicionais</p>';
+
+                echo "<div class='Row'>";
+                    echo "<input type='text' value='" . htmlspecialchars($solicitacao['Telefone']) . "' readonly>";
+                    echo "<input type='text' value='" . htmlspecialchars($solicitacao['ValorInicial']) . "' readonly>";
+                echo "</div>";
+
+                if($solicitacao["Status"] == 0){
+                    echo "<input style='color:red' value='Status: Cancelado' readonly>";
+                } else if($solicitacao["Status"] == 1){
+                    echo "<input style='color:orange' value='Status: Em análise' readonly>";
+                } else if($solicitacao["Status"] == 2){
+                    echo "<input value='Status: Pendente' readonly>";
+                } else if($solicitacao["Status"] == 3){
+                    echo "<input style='color:red' value='Status: Aceito' readonly>";
+                }
+                else {
+                    echo "<input style='color:green' value='Status: Concluido' readonly>";
+                }
+            ?>
+        </form>
+
         <?php
-            echo '<p>Coleta</p>';
-            echo $solicitacao['DataColeta'] . "<br>";
-            echo $solicitacao['Material'] . "<br>";
-            echo $solicitacao['Peso'] . "<br>";
+        	//Se for ADM
+            if($_SESSION['Nivel'] == 'Administrador'){
+                //Se tiver um motorista aceito
+                if($solicitacao['idMotorista'] != null){
+                    $idMotorista = $solicitacao['idMotorista'];
+                    $sql = "SELECT * FROM Motorista WHERE idMotorista = :idMotorista";
+                    $stmt = $pdo->prepare($sql);
+                    $stmt->bindValue(':idMotorista', $idMotorista);
+                    $stmt->execute();
+                    $motorista = $stmt->fetch(PDO::FETCH_ASSOC);
 
-            echo '<p>Endereço de Coleta</p>';
-            echo $enderecoColeta['CEP'] . "<br>";
-            echo $enderecoColeta['Logradouro'] . "<br>";
-            echo $enderecoColeta['Bairro'] . "<br>";
-            echo $enderecoColeta['Cidade'] . "<br>";
-            echo $enderecoColeta['Estado'] . "<br>";
-            echo $enderecoColeta['Numero'] . "<br>";
-            echo $enderecoColeta['Complemento'] . "<br>";
-
-            echo '<p>Endereço de Entrega</p>';
-            echo $enderecoEntrega['CEP'] . "<br>";
-            echo $enderecoEntrega['Logradouro'] . "<br>";
-            echo $enderecoEntrega['Bairro'] . "<br>";
-            echo $enderecoEntrega['Cidade'] . "<br>";
-            echo $enderecoEntrega['Estado'] . "<br>";
-            echo $enderecoEntrega['Numero'] . "<br>";
-            echo $enderecoEntrega['Complemento'] . "<br>";
-
-            echo '<p>Informações Adicionais</p>';
-            echo 'Contato: ' . $solicitacao['Telefone'] . '<br>';
-            echo 'Valor Inicial: ' . $solicitacao['ValorInicial'] . '<br>';
-            if($solicitacao["Status"] == 0){
-                echo "Status: Cancelado";
-            } else if($solicitacao["Status"] == 1){
-                echo "Status: Em análise <br>";
-            } else if($solicitacao["Status"] == 2){
-                echo "Status: Pendente <br>";
-            } else {
-                echo "Status: Aceita";
+                    echo '<form class="Registro">';
+                        echo '<p>Motorista</p>';
+                        echo '<input type="text" value="' . $motorista['NomeCompleto'] . '" readonly>';
+                        echo "<div class='Row'>";
+                            echo '<input type="tel" value="' . $motorista['Telefone'] . '" readonly>';
+                            echo '<input type="text" value="' . $motorista['CNH'] . '" readonly>';
+                        echo "</div>";
+                    echo '</form>';
+                }
+        		
+        		//APROVAÇÃO DO VALOR
+        		if($solicitacao['Status'] == 1){
+                    // Formulário para aprovação do valor do motorista
+                    echo '<form class="Registro" id="formRegistro" action="PHP/aprovarSolicitacao.php?id=' . $id . '" method="POST">';
+                        echo '<input type="number" name="valor" placeholder="Valor para o motorista" required>';
+                        echo '<button type="submit" class="Botao">Aprovar</button>';
+                    echo '</form>';
+                }
             }
-        
-
-            echo '<form class="Registro" id="formRegistro" action="PHP/aprovarSolicitacao.php?id=' . $id . '" method="POST">';
-                echo '<input type="number" name="valor" placeholder="Valor para o motorista" required>';
-                echo '<button type="submit">Aprovar</button>';
-            echo '</form>';
         ?>
     </nav>
-    
-    <a href="areaAdministrador.php"><button>Voltar</button></a>
+
+	<footer class="Rodape">
+        <p>© 2026 SRT</p>
+	</footer>
 </body>
 </html>

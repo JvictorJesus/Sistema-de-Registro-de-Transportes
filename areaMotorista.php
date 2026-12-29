@@ -18,32 +18,62 @@
         //Pegando as solicitações do banco de dados
         require_once 'PHP/conexao.php';
 
-        $sql = "SELECT * FROM solicitacao WHERE Status = 2 OR idMotorista = :idMotorista";
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindValue(':idMotorista', $_SESSION['idMotorista']);
-        $stmt->execute();
-
+		$filtro = $_GET['filtro'] ?? -1;
+			
+		if($filtro != -1){
+            if($filtro == 2){
+                $sql = "SELECT * FROM Solicitacao WHERE Status = 2";
+                $stmt = $pdo->prepare($sql);
+                $stmt->execute();
+            }
+            else {
+                $sql = "SELECT * FROM Solicitacao WHERE Status = :filtro AND idMotorista = :idMotorista";
+                $stmt = $pdo->prepare($sql);
+                $stmt->bindparam(':filtro',$filtro);
+                $stmt->bindValue(':idMotorista', $_SESSION['id']);
+                $stmt->execute();
+            }
+        }
+		else {
+            $sql = "SELECT * FROM Solicitacao WHERE Status = 2 OR idMotorista = :idMotorista";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindValue(':idMotorista', $_SESSION['id']);
+            $stmt->execute();
+        }
+		
         $solicitacoes = $stmt->fetchAll(PDO::FETCH_ASSOC);
     ?>
 
     <header class="Cabecalho">
         <h1><a href="index.php">SRT</a></h1>
+        <a href="perfil.php"><img src="Imagens/sair.png" alt="Sair"></a>
     </header>
 
-    <section class="Pagina">
-        <div class="DadosUsuario">
-            <?php
-                echo "IdMotorista: " . htmlspecialchars($_SESSION['idMotorista']) . "<br>";
-                echo "Nome: " . htmlspecialchars($_SESSION['NomeCompleto']) . "<br>";
-                echo "Nivel: " . htmlspecialchars($_SESSION['Nivel']) . "<br>";
-            ?>
+    <nav class="Pagina">
+        <div class="Opcoes">
+            <!-- <a href="consultaVeiculo.php"><button class="Botao">Veículo</button></a> -->
         </div>
+        
+        <h4>Solicitações</h4>
 
-        <div>
-            <a href="PHP/logout.php"><button class="Botao">Sair da conta</button></a>
-            <a href="consultaVeiculo.php"><button class="Botao">Veículo</button></a>
+        <div class="Filtros">
+            <a href="areaMotorista.php?filtro=-1">
+                <button class="<?= ($filtro == -1) ? 'active' : '' ?>">Todos</button>
+            </a>
+            <a href="areaMotorista.php?filtro=2">
+                <button class="<?= ($filtro == 2) ? 'active' : '' ?>">Disponível</button>
+            </a>
+            <a href="areaMotorista.php?filtro=3">
+                <button class="<?= ($filtro == 3) ? 'active' : '' ?>">Aceitas</button>
+            </a>
+            <a href="areaMotorista.php?filtro=4">
+                <button class="<?= ($filtro == 4) ? 'active' : '' ?>">Concluídas</button>
+            </a>
+            <a href="areaMotorista.php?filtro=0">
+                <button class="<?= ($filtro == 0) ? 'active' : '' ?>">Canceladas</button>
+            </a>
         </div>
-
+        
         <div class="Solicitacoes">
             <?php
                 if($solicitacoes) {
@@ -52,24 +82,34 @@
 
                         echo "<a href='visualizarSolicitacaoMotorista.php?id=" . $solicitacao['idSolicitacao'] . "'>";
                             echo "<div class='CardSolicitacao'>";
-                                echo "ID: " . $solicitacao['idSolicitacao'] . "<br>";
+                                echo "Valor: R$" . $solicitacao['ValorInicial'] . "<br>";
                                 echo "Data: " . $solicitacao['DataColeta'] . "<br>";
                                 
                                 if($solicitacao["Status"] == 0){
-                                    echo "Status: Cancelado";
+                                    echo "<p style='color:red'>Status: Cancelado </p>";
                                 } else if($solicitacao["Status"] == 1){
-                                    echo "Status: Em análise <br>";
+                                    echo "<p style='color:orange'>Status: Em análise </p>";
                                 } else if($solicitacao["Status"] == 2){
-                                    echo "Status: Disponível <br>";
-                                } else {
-                                    echo "Status: Aceito";
+                                    echo "<p>Status: Pendente </p>";
+                                } else if($solicitacao["Status"] == 3){
+                                    echo "<p style='color:green'>Status: Aceito </p>";
+                                }
+                        		else {
+                                    echo "<p style='color:green'>Status: Concluido </p>";
                                 }
                             echo "</div>";
                         echo "</a>";
                     }
                 }
+            	else {
+                    echo "<p>Nenhuma solicitação localizada.</p>";
+                }
             ?>
         </div>
-    </section>
+    </nav>
+
+	<footer class="Rodape">
+        <p>© 2026 SRT</p>
+	</footer>
 </body>
 </html>
